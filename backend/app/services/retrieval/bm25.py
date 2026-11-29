@@ -150,7 +150,9 @@ def _build_cache_key(document_ids: list[str] | None) -> str:
         return "__all_documents__"
     normalized = sorted(set(document_ids))
     raw = ":".join(normalized)
-    return hashlib.md5(raw.encode()).hexdigest()
+    # Cache key only, never a security boundary: keep md5 (fast, stable) but
+    # declare it so bandit/linters don't read it as a weak hash for integrity.
+    return hashlib.md5(raw.encode(), usedforsecurity=False).hexdigest()
 
 
 def get_bm25_index(
