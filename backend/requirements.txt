@@ -44,7 +44,7 @@ nltk==3.10.4
 minio==7.2.20
 
 # ── HTTP Client ──
-httpx==0.28.1
+httpx==0.29.0
 httpx-sse==0.4.3
 aiofiles==25.1.0
 
