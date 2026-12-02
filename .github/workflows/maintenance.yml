@@ -11,6 +11,7 @@ permissions:
 name: "Scheduled maintenance"
 
 on:
+  pull_request:
   schedule:
     - cron: '0 6 * * 1'  # Every Monday
   workflow_dispatch:
@@ -19,6 +20,7 @@ jobs:
   pip-audit:
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    if: github.event_name != 'pull_request'
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
@@ -44,7 +46,6 @@ jobs:
             --ignore-vuln PYSEC-2026-3814 \
             --ignore-vuln PYSEC-2026-3815 \
             --ignore-vuln PYSEC-2026-3740
-        continue-on-error: true
 
   dependency-review:
     runs-on: ubuntu-latest
