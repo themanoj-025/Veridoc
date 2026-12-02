@@ -25,3 +25,14 @@
 CVE-2026-114613
 # CVE-2026-112940: filelock arbitrary file overwrite via database reopening in base image
 CVE-2026-112940
+
+# ── Accepted: npm's bundled tooling inside node:20-alpine ────────────
+# These live in npm's own node_modules (not the app's dependencies) and
+# ship with the Node base image. The production runner only executes
+# `node server.js` and never invokes npm, so they are not reachable at
+# runtime. They cannot be fixed without a base-image upgrade, which is
+# tracked separately.
+# CVE-2026-137199: cross-spawn command injection (npm bundled dep)
+CVE-2026-137199
+# CVE-2026-59873: tar DoS via gzip bomb (npm bundled dep)
+CVE-2026-59873
