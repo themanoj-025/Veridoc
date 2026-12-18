@@ -85,6 +85,3 @@ python-dotenv==1.2.4
 
 # Retry with exponential backoff
 tenacity>=8.0,<10.0
-
-# Security floor for PYSEC-2026-4403 / PYSEC-2026-4406
-orjson>=3.13.1
