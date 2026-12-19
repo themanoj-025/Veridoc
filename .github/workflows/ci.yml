@@ -113,12 +113,17 @@ jobs:
           # Re-evaluate periodically — remove an ignore once a fix ships.
           #   chromadb 1.5.9 (latest): PYSEC-2026-311/-3813/-3814/-3815
           #   nltk 3.10.4 (check PYSEC-2026-3740 if applicable)
+          #   orjson 3.13.0 (latest on PyPI): PYSEC-2026-4403/-4404/-4405/-4406
           pip-audit -r /tmp/req-audit.txt \
             --ignore-vuln PYSEC-2026-311 \
             --ignore-vuln PYSEC-2026-3813 \
             --ignore-vuln PYSEC-2026-3814 \
             --ignore-vuln PYSEC-2026-3815 \
-            --ignore-vuln PYSEC-2026-3740
+            --ignore-vuln PYSEC-2026-3740 \
+            --ignore-vuln PYSEC-2026-4403 \
+            --ignore-vuln PYSEC-2026-4404 \
+            --ignore-vuln PYSEC-2026-4405 \
+            --ignore-vuln PYSEC-2026-4406
 
   mypy:
     name: Type check with mypy
