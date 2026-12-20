@@ -39,7 +39,7 @@
     "@playwright/test": "^1.62.0",
     "@storybook/addon-essentials": "^8.0.0",
     "@storybook/addon-interactions": "^8.0.0",
-    "@storybook/nextjs": "^8.0.0",
+    "@storybook/nextjs": "^11.0.7",
     "@storybook/react": "^8.0.0",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/jest-dom": "^7.0.0",
