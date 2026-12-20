@@ -15,7 +15,7 @@
  *   - openapi-typescript must be installed
  */
 
-import { execSync } from "child_process";
+import { execFileSync } from "child_process";
 import { existsSync, writeFileSync, readFileSync } from "fs";
 import { join, dirname } from "path";
 import { fileURLToPath } from "url";
@@ -59,8 +59,10 @@ async function main() {
   // Run openapi-typescript
   try {
     console.log("Generating TypeScript types...");
-    execSync(
-      `npx openapi-typescript ${SCHEMA_CACHE} --output ${OUTPUT}`,
+    const npxCmd = process.platform === "win32" ? "npx.cmd" : "npx";
+    execFileSync(
+      npxCmd,
+      ["openapi-typescript", SCHEMA_CACHE, "--output", OUTPUT],
       { cwd: ROOT, stdio: "inherit" }
     );
     console.log(`Types generated to ${OUTPUT}`);

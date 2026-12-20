@@ -97,8 +97,10 @@ describe("Sanitization — dangerous content stripped", () => {
     const link = screen.queryByText("Click");
     if (link) {
       const href = link.getAttribute("href");
-      // Either the href is stripped entirely or doesn't contain javascript:
-      expect(href === null || !href!.toLowerCase().startsWith("javascript:")).toBe(true);
+      // Either the href is stripped entirely or doesn't use a dangerous scheme
+      expect(
+        href === null || !/^(?:javascript|data|vbscript):/i.test(href.trim())
+      ).toBe(true);
     }
     // If the link element itself is removed, that's also acceptable
   });
