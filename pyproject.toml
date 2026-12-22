@@ -76,5 +76,5 @@ otel = [
     "opentelemetry-api>=1.46.2,<2.0",
     "opentelemetry-sdk>=1.46.1,<2.0",
     "opentelemetry-exporter-otlp-proto-grpc>=1.46.2,<2.0",
-    "opentelemetry-instrumentation-fastapi>=0.67b1,<1.0",
+    "opentelemetry-instrumentation-fastapi>=0.67b2,<1.0",
 ]
