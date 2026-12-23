@@ -1,0 +1,3 @@
+Veridoc: A local-first, zero-cloud Retrieval-Augmented Generation (RAG) platform that pairs hybrid retrieval (BM25 + dense search + Reciprocal Rank Fusion) and
+
+https://github.com/themanoj-025/Veridoc
