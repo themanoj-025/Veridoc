@@ -561,6 +561,7 @@ jobs:
         continue-on-error: false
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
+          version: v0.73.0
           image-ref: veridoc-backend:scan
           scanners: vuln
           severity: CRITICAL
@@ -575,6 +576,7 @@ jobs:
         continue-on-error: false
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
+          version: v0.73.0
           image-ref: veridoc-frontend:scan
           scanners: vuln
           severity: CRITICAL
@@ -588,6 +590,7 @@ jobs:
         continue-on-error: true
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
+          version: v0.73.0
           scan-type: fs
           scan-ref: backend/requirements.txt
           scanners: vuln
