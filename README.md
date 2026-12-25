@@ -111,6 +111,8 @@ flowchart TD
     BM25 & CHROMA --> RRF --> RERANK --> LLM --> FAITH --> STREAM --> UI
 ```
 
+_Diagram summary: Visual representation of the component flow documented in this section (refer to surrounding headings and text for the full plain-text breakdown)._
+
 ---
 
 ## Hybrid Retrieval Pipeline
