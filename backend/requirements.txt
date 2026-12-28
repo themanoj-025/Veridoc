@@ -78,7 +78,7 @@ aiosqlite==0.22.1  # sqlite+aiosqlite in-memory DB used by the test suite (tests
 pytest==9.2.0
 pytest-asyncio==1.5.0
 pytest-timeout==2.4.0
-testcontainers==4.15.0
+testcontainers==4.16.0
 
 # ── Dev ──
 python-dotenv==1.2.4
