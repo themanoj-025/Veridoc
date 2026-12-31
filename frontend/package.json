@@ -2,6 +2,9 @@
   "name": "veridoc",
   "version": "0.1.0",
   "private": true,
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -64,7 +67,7 @@
     "webpack-dev-middleware": "^7.4.6",
     "sharp": "^0.35.5",
     "css-what": "^8.1.0",
-    "glob": "^14.0.6",
+    "glob": "^15.0.14",
     "uuid": "^11.1.1"
   }
 }
