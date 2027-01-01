@@ -12,7 +12,7 @@
 # ════════════════════════════════════════════════════════════════════════════
 # BACKEND — Python FastAPI
 # ════════════════════════════════════════════════════════════════════════════
-FROM python:3.15-slim AS backend
+FROM python:3.15-slim@sha256:0f67aa500f18586fe4e9bb124c4431661e28e5254fddab76027fc8b8fc751b8a AS backend
 
 WORKDIR /app
 
@@ -46,7 +46,7 @@ CMD ["sh", "-c", "alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --
 # ════════════════════════════════════════════════════════════════════════════
 # FRONTEND — Next.js
 # ════════════════════════════════════════════════════════════════════════════
-FROM node:25-alpine AS frontend-build
+FROM node:25-alpine@sha256:bdf2cca6fe3dabd014ea60163eca3f0f7015fbd5c7ee1b0e9ccb4ced6eb02ef4 AS frontend-build
 
 WORKDIR /app
 COPY frontend/package.json frontend/package-lock.json* ./
@@ -56,7 +56,7 @@ COPY frontend/ .
 RUN mkdir -p /app/public && npm run build
 
 # Production runner
-FROM node:25-alpine AS frontend
+FROM node:25-alpine@sha256:bdf2cca6fe3dabd014ea60163eca3f0f7015fbd5c7ee1b0e9ccb4ced6eb02ef4 AS frontend
 
 WORKDIR /app
 ENV NODE_ENV=production
