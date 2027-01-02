@@ -24,6 +24,11 @@ ARG BUILD_NUMBER=0
 RUN test "$BUILD_NUMBER" -ge 0 && echo "Build $BUILD_NUMBER"
 COPY . .
 
+# Run as non-root user
+RUN addgroup --system app && adduser --system --ingroup app app \
+    && chown -R app:app /app
+USER app
+
 # Ensure alembic can find migrations
 ENV PYTHONPATH=/app
 
